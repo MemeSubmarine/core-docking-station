@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>字映 TYPEFRAME · 手书歌词放映室</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#161719;--panel:#202124;--line:#37383b;--lime:#d6f57f;--muted:#b0b1b2}body{margin:0;background:var(--bg);color:#f2f1ec;font:16px/1.45 Inter,"PingFang SC","Microsoft YaHei",sans-serif}button,select,input,textarea{font:inherit;color:inherit}button,.file{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.file:focus-within{outline:2px solid var(--lime);outline-offset:3px}button,.file,select,input[type=text],input[type=number],textarea{background:#2a2b2e;border:1px solid #424347;border-radius:6px;padding:7px 11px}button:hover,.file:hover{background:#353639}button.primary,.primary.file{background:var(--lime);color:#242a18;border-color:var(--lime);font-weight:700}.file{position:relative;display:inline-flex;align-items:center;gap:7px}.file input{position:absolute;width:1px;height:1px;opacity:0}header{min-height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px max(4vw,20px)}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:23px;letter-spacing:-.06em}.brand small{font:bold 12px monospace;letter-spacing:.1em;color:#d0cfc6}.mark{display:block;width:33px;height:33px;background:var(--lime);clip-path:polygon(0 0,100% 0,87% 23%,37% 23%,29% 39%,76% 39%,64% 61%,18% 61%,8% 81%,56% 81%,46% 100%,0 100%)}nav,.actions,.tabs,.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav a{color:var(--muted);font-size:14px;text-decoration:none;padding:8px}nav a:first-child{color:var(--lime)}.actions,.file,button,select{font-size:14px}main{max-width:1550px;margin:auto;padding:28px max(4vw,20px) 55px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.05em}.top,.panelhead,.row,.foot,.cardlabel{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{margin-bottom:20px}.eyebrow,.micro,.time{font:12px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}.eyebrow{color:var(--lime);margin-bottom:4px}.work{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(270px,1fr);gap:16px;align-items:start}.panel,.inspector{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelhead{padding:13px 16px;border-bottom:1px solid var(--line)}h2{font-size:18px;letter-spacing:.02em}h3{font-size:15px}.stagepad{padding:14px 15px 0;background:#1b1c1e}canvas{display:block;width:100%;aspect-ratio:16/9}.transport{padding:10px 16px 13px;display:flex;align-items:center;gap:12px;background:#1b1c1e}.transport input{min-width:36px;flex:1}.transport button{min-width:40px}.time{color:#e5e6e0;white-space:nowrap}.inspector section{padding:14px 16px;border-bottom:1px solid var(--line)}.inspector section:last-child{border:0}.field{display:grid;gap:6px;margin:8px 0 0;color:#cdced0;font-size:14px}.field input,.field select{min-width:0;width:100%}textarea{width:100%;resize:vertical}.duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}input[type=range]{accent-color:var(--lime);cursor:pointer}#speed{width:65%}.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}.swatches label,.chiplabel{font-size:12px;color:#cbcbcd}.swatches input,.chiplabel input{display:block;border:0;padding:0;width:100%;height:25px;background:none;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:1px solid #797a7d;border-radius:4px}details{margin-top:10px}summary{cursor:pointer;color:var(--muted);font-size:14px}#status{font-size:13px;color:var(--lime);min-height:1.4em}.timeline{margin-top:14px}.clips{display:flex;gap:8px;overflow:auto;padding:12px 15px}.clip{flex:0 0 auto;max-width:190px;text-align:left;border-left:3px solid var(--accent);padding:8px 12px;color:#ddd}.clip.active{border-color:var(--lime);background:#32382a;color:#eefbcf}.clip small,.clip strong{display:block}.clip small{font:12px monospace;color:#b5b8af}.clip strong{max-width:145px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:14px;margin-top:5px}.muted{font-size:13px;color:var(--muted)}#gallery{margin-top:26px}.gallerybar{margin:12px 0 15px;display:flex;gap:10px;align-items:center}.gallerybar input{width:min(230px,48%)}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.card{padding:0;border-radius:7px;text-align:left;overflow:hidden;background:var(--panel);border:1px solid var(--line)}.card.active{outline:2px solid var(--lime);outline-offset:1px}.cardlabel{padding:9px 10px}.cardlabel b{font-size:14px}.cardlabel small{font:12px monospace;color:#a9aaa8}.desc{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65}select{max-width:100%}.toolbar{display:flex;gap:8px;align-items:center}.mono{font:13px monospace;color:var(--lime)}.chiplabel{display:flex;align-items:center;gap:8px}.chiplabel input{width:50px}dialog{width:min(440px,92%);color:#eee;background:#242529;border:1px solid #555;border-radius:10px}dialog::backdrop{background:#0009}dialog .field{margin:15px 0}body:has(dialog[open]){overflow:hidden}@media(max-width:930px){.cards{grid-template-columns:repeat(4,1fr)}main{padding:22px 16px}.work{grid-template-columns:minmax(0,1.65fr) minmax(254px,1fr)}nav{display:none}.time{font-size:11px}.stagepad{padding:8px 8px 0}}
+@media(max-width:720px){header{padding:11px 14px;gap:8px}.brand small{display:none}.top{align-items:start;flex-wrap:wrap}.work{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.inspector{display:grid;grid-template-columns:1fr 1fr}.inspector>.panelhead,.inspector section:last-child{grid-column:1/-1}.inspector section{min-width:0;padding:11px}.duo{grid-template-columns:1fr}.transport{gap:6px;padding:10px 8px}header button,.file{padding:7px}.actions{gap:5px}#gallery{scroll-margin-top:10px}}@media(max-width:425px){.inspector{display:block}.duo{grid-template-columns:1fr 1fr}.brand{font-size:20px}.toolbar{flex-wrap:wrap}.clip{max-width:145px}.time{letter-spacing:0}}
+</style>
+<header><div class="brand"><i class="mark"></i>字映 <small>TYPEFRAME</small></div><nav><a href="#desk">剪辑工作台</a><a href="#gallery">分镜库</a></nav><div class="actions"><label class="file">♫ 音频<input id="audioFile" type="file" accept="audio/*,.mp3"></label><label class="file primary">＋ 导入歌词<input id="lrcFile" type="file" accept=".lrc,.txt"></label></div></header>
+<main><div class="top" id="desk"><div><div class="eyebrow">TYPEFRAME / MOTION EDITOR</div><h1>手书歌词工作台</h1></div><div class="toolbar"><button id="projectBtn">工程文件</button><button id="videoBtn">录制视频</button></div></div>
+<div class="work"><div><div class="panel"><div class="panelhead"><h2>画面预览</h2><span class="micro">16:9　/　1280 × 720</span></div><div class="stagepad"><canvas id="stage" width="1280" height="720" aria-label="当前歌词分镜"></canvas></div><div class="transport"><button id="play" class="primary" aria-label="播放">▶</button><span class="time" id="clock"></span><input type="range" id="seek" min="0" step=".01" aria-label="播放位置"><button id="full" title="放大预览" aria-label="放大预览">⛶</button></div></div>
+<div class="panel timeline"><div class="panelhead"><h2>歌词时间线</h2><span id="linecount" class="micro"></span></div><div class="clips" id="clips"></div></div><div id="status" role="status"></div></div>
+<aside class="inspector"><div class="panelhead"><h2>片段设置</h2><span class="mono" id="selnum"></span></div><section><label class="field">当前歌词<textarea rows="1" id="lyric"></textarea></label><div class="duo"><label class="field">起始秒数<input id="start" type="number" min="0" step=".01"></label><label class="field">接到下一句<select id="cut"><option>叠化</option><option>横推</option><option>圆形擦除</option><option>硬切</option></select></label></div></section>
+<section><div class="row"><h3 id="presetName"></h3><a href="#gallery" style="color:var(--lime);font-size:13px">换分镜</a></div><p class="desc" id="desc"></p><label class="field">句内动效速度</label><div class="row"><input id="speed" aria-label="句内动效速度" type="range" min=".25" max="3" step=".05"><output id="ratio" class="mono"></output></div></section>
+<section><h3>分层配色</h3><div class="swatches" id="colors"></div><details><summary>字体与局部着色</summary><div class="duo"><label class="field">字体<select id="font"><option value="serif">宋体 / 衬线</option><option value="sans-serif">黑体 / 无衬线</option><option value="Local" disabled>导入字体</option></select></label><label class="field">字面分区<select id="split"><option>无</option><option>下半字面</option><option>右半字面</option></select></label></div><label class="chiplabel">局部颜色<input type="color" id="part"></label><button id="maskBtn">涂选单字部件</button> <label class="file">导入本机字体<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></label></details><details><summary>音乐节拍</summary><p class="desc" id="beatsInfo">可选 MP3，导入后提取重音，让前景随拍点轻动。</p><label class="field">律动强度<input id="strength" type="range" min="0" max="1" step=".05" value=".7"></label></details></section></aside></div>
+<section id="gallery"><div class="row"><h2>动效分镜库</h2><span class="micro" id="total"></span></div><div class="gallerybar"><input type="text" id="search" placeholder="搜索分镜或动作" aria-label="搜索分镜"><select id="group" aria-label="筛选分镜类别"><option>全部类别</option></select></div><div class="cards" id="cards"></div></section></main>
+<dialog id="project"><h2>工程文件</h2><p class="desc">工程保存歌词、时间戳、逐句分镜和配色。重新打开工程后可再次选择原音频和字体。</p><div class="field"><button id="save">保存工程 JSON</button><label class="file">打开工程 JSON<input type="file" id="loadProject" accept=".json"></label></div><button id="closeDialog">关闭</button></dialog>
+<dialog id="maskDialog"><h2>涂选单字部件</h2><p class="desc">在字形上涂过要换色的笔画或偏旁。遮罩跟随这个字移动，仅用于当前句。</p><label class="field">选择字形<select id="glyphSelect"></select></label><canvas id="brushCanvas" width="256" height="256" style="aspect-ratio:1;width:min(256px,100%);margin:10px auto;touch-action:none;cursor:crosshair"></canvas><label class="field">笔刷半径<input id="brushSize" type="range" min="1" max="8" value="3"></label><label><input id="erase" type="checkbox"> 橡皮</label><div class="inline"><button id="clearMask">清除此字遮罩</button><button class="primary" id="maskDone">完成</button></div></dialog>
+<script>
+const catalog = [
+ {
+  "group": "天体测绘",
+  "name": "月相来信",
+  "lyric": "月亮替我写了一封信",
+  "bg": "倾斜的月球轨道围住中央留白",
+  "motion": "弧线归位",
+  "fg": "星芒",
+  "layout": "居中横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "天体测绘",
+  "name": "掩星时刻",
+  "lyric": "我们在暗面相逢",
+  "bg": "偏心双圆勾出食带",
+  "motion": "圆窗显影",
+  "fg": "十字星",
+  "layout": "左侧版心",
+  "cut": "横推"
+ },
+ {
+  "group": "天体测绘",
+  "name": "彗尾邮戳",
+  "lyric": "迟到的光穿过窗沿",
+  "bg": "平行光尾斜穿画幅",
+  "motion": "斜向滑入",
+  "fg": "流星",
+  "layout": "右侧版心",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "天体测绘",
+  "name": "极地星图",
+  "lyric": "你在群星的北面",
+  "bg": "极坐标网铺开在左半幅",
+  "motion": "逐字浮升",
+  "fg": "定位点",
+  "layout": "左下横排",
+  "cut": "硬切"
+ },
+ {
+  "group": "天体测绘",
+  "name": "引力井",
+  "lyric": "落进你的引力",
+  "bg": "同心椭圆向右下收紧",
+  "motion": "纵深放大",
+  "fg": "卫星",
+  "layout": "右上横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "天体测绘",
+  "name": "日轮刻度",
+  "lyric": "把黎明还给天空",
+  "bg": "放射刻度围住日轮",
+  "motion": "钟摆回正",
+  "fg": "光针",
+  "layout": "中心双行",
+  "cut": "横推"
+ },
+ {
+  "group": "气象剧场",
+  "name": "字落成雨",
+  "lyric": "雨替街道写下名字",
+  "bg": "细长雨线汇入下方水面",
+  "motion": "雨滴落字",
+  "fg": "涟漪",
+  "layout": "左侧版心",
+  "cut": "硬切"
+ },
+ {
+  "group": "几何拼贴",
+  "name": "白格放映",
+  "lyric": "把白昼一格格打开",
+  "bg": "白色方窗依次列阵",
+  "motion": "方窗扩字",
+  "fg": "切角",
+  "layout": "右侧版心",
+  "cut": "叠化"
+ },
+ {
+  "group": "气象剧场",
+  "name": "风向偏北",
+  "lyric": "风把回音推向北方",
+  "bg": "错层的三角风标从左到右排列",
+  "motion": "斜向滑入",
+  "fg": "飞屑",
+  "layout": "左下横排",
+  "cut": "横推"
+ },
+ {
+  "group": "气象剧场",
+  "name": "云隙投影",
+  "lyric": "光从云层之间漏下",
+  "bg": "斜切的宽光带穿过天幕",
+  "motion": "条带揭幕",
+  "fg": "光针",
+  "layout": "右上横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "气象剧场",
+  "name": "雾岛",
+  "lyric": "海上的岛慢慢浮起",
+  "bg": "重叠的扁椭圆堆出雾岸",
+  "motion": "逐字浮升",
+  "fg": "微尘",
+  "layout": "中心双行",
+  "cut": "硬切"
+ },
+ {
+  "group": "气象剧场",
+  "name": "气压等值线",
+  "lyric": "低气压经过你的房间",
+  "bg": "封闭曲线绕出低压中心",
+  "motion": "弧线归位",
+  "fg": "定位点",
+  "layout": "居中横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "气象剧场",
+  "name": "雪的切面",
+  "lyric": "雪在玻璃上换气",
+  "bg": "六角晶格交错延展",
+  "motion": "折叠展开",
+  "fg": "十字星",
+  "layout": "右侧版心",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "几何拼贴",
+  "name": "斜面折纸",
+  "lyric": "风折起信纸的一角",
+  "bg": "三角折面从左下叠向右上",
+  "motion": "折叠展开",
+  "fg": "折线",
+  "layout": "左下横排",
+  "cut": "硬切"
+ },
+ {
+  "group": "几何拼贴",
+  "name": "错版拼色",
+  "lyric": "影子比我们晚了一步",
+  "bg": "两个偏移的矩形版心相叠",
+  "motion": "错版套印",
+  "fg": "切角",
+  "layout": "右上横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "几何拼贴",
+  "name": "圆孔卡纸",
+  "lyric": "沿着圆孔看你",
+  "bg": "规则冲孔排成疏密两区",
+  "motion": "圆窗显影",
+  "fg": "定位点",
+  "layout": "中心双行",
+  "cut": "横推"
+ },
+ {
+  "group": "几何拼贴",
+  "name": "阶梯橱窗",
+  "lyric": "沿阶梯拾起日光",
+  "bg": "矩形展台逐级升高",
+  "motion": "阶梯跳入",
+  "fg": "折线",
+  "layout": "居中横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "几何拼贴",
+  "name": "风琴页",
+  "lyric": "把夜色折成六份",
+  "bg": "交替明暗的折页撑开画面",
+  "motion": "横向展宽",
+  "fg": "切角",
+  "layout": "左侧版心",
+  "cut": "硬切"
+ },
+ {
+  "group": "声音装置",
+  "name": "磁带倒带",
+  "lyric": "倒带回到那一夜",
+  "bg": "两个卷盘以切线相连",
+  "motion": "逆序滑回",
+  "fg": "定位点",
+  "layout": "左下横排",
+  "cut": "横推"
+ },
+ {
+  "group": "声音装置",
+  "name": "频谱庭院",
+  "lyric": "沉默也有了声音",
+  "bg": "起伏的条柱组成低矮天际线",
+  "motion": "阶梯跳入",
+  "fg": "光针",
+  "layout": "右上横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "声音装置",
+  "name": "唱针着陆",
+  "lyric": "针尖碰到昨日的歌",
+  "bg": "偏心密纹唱盘占据右侧",
+  "motion": "钟摆回正",
+  "fg": "卫星",
+  "layout": "中心双行",
+  "cut": "硬切"
+ },
+ {
+  "group": "声音装置",
+  "name": "声纹切片",
+  "lyric": "声音藏在切面里",
+  "bg": "层层波形横贯画幅",
+  "motion": "条带揭幕",
+  "fg": "微尘",
+  "layout": "居中横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "声音装置",
+  "name": "回授回廊",
+  "lyric": "你的回声越过长廊",
+  "bg": "递缩的长方框构成走廊",
+  "motion": "纵深放大",
+  "fg": "切角",
+  "layout": "左侧版心",
+  "cut": "横推"
+ },
+ {
+  "group": "声音装置",
+  "name": "节拍拨片",
+  "lyric": "拨动最后一根弦",
+  "bg": "平行弦线贯穿斜置拨片",
+  "motion": "弹性落位",
+  "fg": "折线",
+  "layout": "右侧版心",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "光学暗房",
+  "name": "接触印样",
+  "lyric": "在暗房里辨认春天",
+  "bg": "底片框格围住中央印样",
+  "motion": "方窗扩字",
+  "fg": "定位点",
+  "layout": "右上横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "光学暗房",
+  "name": "百叶光缝",
+  "lyric": "午后被切成细条",
+  "bg": "横向百叶逐层压暗",
+  "motion": "条带揭幕",
+  "fg": "光针",
+  "layout": "中心双行",
+  "cut": "横推"
+ },
+ {
+  "group": "光学暗房",
+  "name": "棱镜偏色",
+  "lyric": "你把光分成两半",
+  "bg": "嵌套三棱镜撑开右半画面",
+  "motion": "错版套印",
+  "fg": "星芒",
+  "layout": "居中横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "光学暗房",
+  "name": "焦外圆斑",
+  "lyric": "远方慢慢清晰",
+  "bg": "大小光斑沿对角线聚散",
+  "motion": "圆窗显影",
+  "fg": "微尘",
+  "layout": "左侧版心",
+  "cut": "硬切"
+ },
+ {
+  "group": "光学暗房",
+  "name": "快门花瓣",
+  "lyric": "目光在此刻合拢",
+  "bg": "六片快门围合中心",
+  "motion": "折叠展开",
+  "fg": "切角",
+  "layout": "右侧版心",
+  "cut": "叠化"
+ },
+ {
+  "group": "光学暗房",
+  "name": "漏光边界",
+  "lyric": "让最后的光留下",
+  "bg": "画幅边缘堆叠侧向曝光条",
+  "motion": "横向展宽",
+  "fg": "飞屑",
+  "layout": "左下横排",
+  "cut": "横推"
+ },
+ {
+  "group": "纸上档案",
+  "name": "信纸水印",
+  "lyric": "请把地址写在风里",
+  "bg": "信笺横线与左侧装订孔并列",
+  "motion": "逐字浮升",
+  "fg": "定位点",
+  "layout": "中心双行",
+  "cut": "硬切"
+ },
+ {
+  "group": "纸上档案",
+  "name": "骑缝印",
+  "lyric": "名字压住纸的接缝",
+  "bg": "中缝两侧排列双圈印记",
+  "motion": "错版套印",
+  "fg": "切角",
+  "layout": "居中横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "纸上档案",
+  "name": "活字字盘",
+  "lyric": "一句话找到它的铅字",
+  "bg": "长短不齐的字模盒错落排列",
+  "motion": "阶梯跳入",
+  "fg": "折线",
+  "layout": "左侧版心",
+  "cut": "横推"
+ },
+ {
+  "group": "纸上档案",
+  "name": "页角翻动",
+  "lyric": "故事翻到了海边",
+  "bg": "层叠纸角从右上翻出",
+  "motion": "折叠展开",
+  "fg": "飞屑",
+  "layout": "右侧版心",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "纸上档案",
+  "name": "删节黑条",
+  "lyric": "被划去的仍有回声",
+  "bg": "长短遮挡条沿文字基线排列",
+  "motion": "条带揭幕",
+  "fg": "光针",
+  "layout": "左下横排",
+  "cut": "硬切"
+ },
+ {
+  "group": "纸上档案",
+  "name": "书脊藏线",
+  "lyric": "在装订线旁停留",
+  "bg": "左侧针脚跨过双排孔洞",
+  "motion": "逆序滑回",
+  "fg": "十字星",
+  "layout": "右上横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "潮汐标本",
+  "name": "潮线回撤",
+  "lyric": "海把脚印还给我",
+  "bg": "多条海岸曲线从下沿回撤",
+  "motion": "弧线归位",
+  "fg": "涟漪",
+  "layout": "居中横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "潮汐标本",
+  "name": "浮标之间",
+  "lyric": "我们系在同一片海",
+  "bg": "浮标沿波浪间隔排布",
+  "motion": "弹性落位",
+  "fg": "定位点",
+  "layout": "左侧版心",
+  "cut": "硬切"
+ },
+ {
+  "group": "潮汐标本",
+  "name": "海沟剖面",
+  "lyric": "沉入最深的蓝",
+  "bg": "两侧锯齿岩壁夹出深槽",
+  "motion": "雨滴落字",
+  "fg": "微尘",
+  "layout": "右侧版心",
+  "cut": "叠化"
+ },
+ {
+  "group": "潮汐标本",
+  "name": "贝壳年轮",
+  "lyric": "听见贝壳里的旧年",
+  "bg": "扇形细肋从下方张开",
+  "motion": "横向展宽",
+  "fg": "星芒",
+  "layout": "左下横排",
+  "cut": "横推"
+ },
+ {
+  "group": "潮汐标本",
+  "name": "漩涡手记",
+  "lyric": "把未寄的信卷走",
+  "bg": "螺旋线向偏心焦点卷入",
+  "motion": "钟摆回正",
+  "fg": "卫星",
+  "layout": "右上横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "潮汐标本",
+  "name": "水下光井",
+  "lyric": "水下也有一束天光",
+  "bg": "窄长光锥从上方斜射",
+  "motion": "逐字浮升",
+  "fg": "涟漪",
+  "layout": "中心双行",
+  "cut": "硬切"
+ },
+ {
+  "group": "机械排演",
+  "name": "齿轮午后",
+  "lyric": "钟表咬住了午后",
+  "bg": "大小齿轮咬合在两角",
+  "motion": "钟摆回正",
+  "fg": "定位点",
+  "layout": "左侧版心",
+  "cut": "横推"
+ },
+ {
+  "group": "机械排演",
+  "name": "传送带",
+  "lyric": "让时间带走这句话",
+  "bg": "斜向双轨内排列滚轮",
+  "motion": "斜向滑入",
+  "fg": "折线",
+  "layout": "右侧版心",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "机械排演",
+  "name": "游标对齐",
+  "lyric": "在零点重新相遇",
+  "bg": "长短刻度尺上下错位",
+  "motion": "错版套印",
+  "fg": "光针",
+  "layout": "左下横排",
+  "cut": "硬切"
+ },
+ {
+  "group": "机械排演",
+  "name": "卷尺退场",
+  "lyric": "距离缩成一行字",
+  "bg": "横向尺带穿过圆形卷筒",
+  "motion": "逆序滑回",
+  "fg": "切角",
+  "layout": "右上横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "机械排演",
+  "name": "钢索吊台",
+  "lyric": "从高处放下月亮",
+  "bg": "双索悬挂矩形舞台",
+  "motion": "雨滴落字",
+  "fg": "十字星",
+  "layout": "中心双行",
+  "cut": "横推"
+ },
+ {
+  "group": "机械排演",
+  "name": "铰链展开",
+  "lyric": "把锁住的门推开",
+  "bg": "左右金属页绕中轴相接",
+  "motion": "折叠展开",
+  "fg": "定位点",
+  "layout": "居中横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "城市夜航",
+  "name": "末班站牌",
+  "lyric": "下一站没有名字",
+  "bg": "站点线在右侧形成折返",
+  "motion": "阶梯跳入",
+  "fg": "定位点",
+  "layout": "右侧版心",
+  "cut": "叠化"
+ },
+ {
+  "group": "城市夜航",
+  "name": "霓虹门洞",
+  "lyric": "在灯熄灭前经过",
+  "bg": "圆拱隧道层层缩小",
+  "motion": "纵深放大",
+  "fg": "十字星",
+  "layout": "左下横排",
+  "cut": "横推"
+ },
+ {
+  "group": "城市夜航",
+  "name": "窗阵熄灯",
+  "lyric": "黄昏收走每一扇窗",
+  "bg": "高楼窗格按错列节奏点亮",
+  "motion": "方窗扩字",
+  "fg": "光针",
+  "layout": "右上横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "城市夜航",
+  "name": "人行横道",
+  "lyric": "在白线之间等你",
+  "bg": "透视斑马线朝下方散开",
+  "motion": "斜向滑入",
+  "fg": "飞屑",
+  "layout": "中心双行",
+  "cut": "硬切"
+ },
+ {
+  "group": "城市夜航",
+  "name": "电线上的风",
+  "lyric": "晚风越过天线",
+  "bg": "下垂电线横跨画幅两端",
+  "motion": "弧线归位",
+  "fg": "微尘",
+  "layout": "居中横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "城市夜航",
+  "name": "隧道出口",
+  "lyric": "我们终于看见出口",
+  "bg": "汇聚线指向右侧消失点",
+  "motion": "圆窗显影",
+  "fg": "流星",
+  "layout": "左侧版心",
+  "cut": "横推"
+ },
+ {
+  "group": "植物剧场",
+  "name": "叶脉标本",
+  "lyric": "把夏天夹进书里",
+  "bg": "分枝叶脉沿斜轴舒展",
+  "motion": "逐字浮升",
+  "fg": "微尘",
+  "layout": "左下横排",
+  "cut": "硬切"
+ },
+ {
+  "group": "植物剧场",
+  "name": "花序轮舞",
+  "lyric": "花沿着钟面醒来",
+  "bg": "花瓣椭圆环绕偏心花盘",
+  "motion": "钟摆回正",
+  "fg": "星芒",
+  "layout": "右上横排",
+  "cut": "叠化"
+ },
+ {
+  "group": "植物剧场",
+  "name": "藤蔓缠字",
+  "lyric": "名字沿着枝条攀升",
+  "bg": "两条藤线在左侧交织",
+  "motion": "弧线归位",
+  "fg": "折线",
+  "layout": "中心双行",
+  "cut": "横推"
+ },
+ {
+  "group": "植物剧场",
+  "name": "蒲公英航线",
+  "lyric": "风替种子选了方向",
+  "bg": "放射种冠从左下散开",
+  "motion": "斜向滑入",
+  "fg": "飞屑",
+  "layout": "居中横排",
+  "cut": "圆形擦除"
+ },
+ {
+  "group": "植物剧场",
+  "name": "温室玻璃",
+  "lyric": "雨落在透明的屋顶",
+  "bg": "尖顶骨架与玻璃格组成温室",
+  "motion": "条带揭幕",
+  "fg": "涟漪",
+  "layout": "左侧版心",
+  "cut": "硬切"
+ },
+ {
+  "group": "植物剧场",
+  "name": "种子破土",
+  "lyric": "春天从裂缝里升起",
+  "bg": "开裂地层上伸出双叶",
+  "motion": "弹性落位",
+  "fg": "微尘",
+  "layout": "右侧版心",
+  "cut": "叠化"
+ }
+];
+const palettes=[
+ ['#c4b1ee','#786397','#241932','#57506b','#f5ff88'],['#202934','#8297a5','#ebf3fb','#34404e','#ffc86c'],
+ ['#fd936f','#9b493d','#342020','#81392c','#fff2ad'],['#ceead6','#6c9982','#172e22','#597767','#ffed9e'],
+ ['#485181','#a2aeed','#fff2dc','#39436f','#efbbd3'],['#f3cf71','#af873c','#322813','#9c712a','#fff7d6'],
+ ['#bddff2','#5a8dab','#162d42','#57738c','#fffcda'],['#dc786b','#fffaf1','#301e22','#67463d','#fff8ec']
+];
+const limit=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const TAU=Math.PI*2;
+function motif(c,id,t){
+ const line=(points,fill=false)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(fill){c.closePath();c.fill()}else c.stroke()};
+ const ellipse=(x,y,rx,ry,rot=0,fill=false)=>{c.beginPath();c.ellipse(x,y,rx,ry,rot,0,TAU);fill?c.fill():c.stroke()};
+ const box=(x,y,w,h,fill=false)=>fill?c.fillRect(x,y,w,h):c.strokeRect(x,y,w,h);
+ const rep=(n,fn)=>{for(let i=0;i<n;i++)fn(i)};
+ const wave=(y,a,f,s=0)=>line(Array.from({length:70},(_,i)=>[i*15,y+a*Math.sin(i*f+t+s)]));
+ const ray=(x,y,a,r,R)=>line([[x+r*Math.cos(a),y+r*Math.sin(a)],[x+R*Math.cos(a),y+R*Math.sin(a)]]);
+ const disc=(x,y,r)=>ellipse(x,y,r,r,0,true);
+ const tri=(x,y,w,h)=>line([[x,y],[x+w,y],[x,y+h]],true);
+ switch(id){
+ case 0:rep(6,i=>ellipse(492,269,338+i*15,76+i*6,-.39+Math.sin(t*.32)*.025));ellipse(490,268,193,193);rep(140,i=>ray(490,268,i*TAU/140,190,i%5?194:200));break;
+ case 1:ellipse(500,248,193,193);disc(590+t%1,205,135);break;
+ case 2:rep(25,i=>line([[i*47-400,540],[i*47+390,0]]));break;
+ case 3:rep(8,i=>ellipse(205,280,25+i*31,25+i*31));rep(32,i=>ray(205,280,i*TAU/32,10,390));break;
+ case 4:rep(22,i=>ellipse(715-i*5,387-i*4,12+i*22,5+i*12,-.25));break;
+ case 5:rep(96,i=>ray(630,260,i*TAU/96,145,165+(i%4)*18));ellipse(630,260,140,140);break;
+ case 6:rep(90,i=>{let y=(i*79+t*130)%490;line([[i*137%980,y],[i*137%980-4,y+31]])});wave(470,6,.3);break;
+ case 7:rep(9,i=>box(32+i*101,200,90,134,true));break;
+ case 8:rep(23,i=>tri(i*54-40,390-i%4*43,65,-90));break;
+ case 9:rep(8,i=>line([[i*147,0],[i*147+62,0],[i*147-245,540],[i*147-290,540]],true));break;
+ case 10:rep(14,i=>ellipse(i*82-35,395+i%3*28,110,35,0,true));break;
+ case 11:rep(14,k=>line(Array.from({length:101},(_,i)=>{let a=i*TAU/100,r=(9+k*18)*(1+.09*Math.cos(a*5+t*.15));return [660+1.5*r*Math.cos(a),295+r*Math.sin(a)]})));break;
+ case 12:rep(60,i=>{let x=(i%12)*91+(Math.floor(i/12)%2)*44,y=Math.floor(i/12)*98;line(Array.from({length:7},(_,j)=>[x+49*Math.cos(j*TAU/6),y+49*Math.sin(j*TAU/6)]))});break;
+ case 13:rep(7,i=>tri(i*150-70,530-i*41,193,-252));break;
+ case 14:box(80,75,665,355);box(201,146,665,355,true);break;
+ case 15:rep(140,i=>disc(37+(i%20)*49,34+Math.floor(i/20)*76,3+(i%20)*.52));break;
+ case 16:rep(8,i=>box(i*125,460-i*44,125,170+i*44,true));break;
+ case 17:rep(11,i=>{line([[i*94,50],[i*94+46,90],[i*94+46,481],[i*94,445]],true);line([[i*94+46,90],[i*94+94,50]])});break;
+ case 18:[230,730].forEach(x=>{ellipse(x,270,122,122);ellipse(x,270,66,66);rep(6,i=>ray(x,270,i*TAU/6+t*.4,35,95))});line([[230,148],[730,148]]);line([[230,392],[730,392]]);break;
+ case 19:rep(53,i=>{let h=20+130*Math.abs(Math.sin(i*.7+t)*Math.cos(i*.17));box(i*19,470-h,12,h,true)});break;
+ case 20:rep(37,i=>ellipse(737,261,31+i*6,31+i*6));line([[892,21],[751,212],[690,241]]);break;
+ case 21:rep(15,i=>wave(98+i*24,9+i*1.3,.25,i*.43));break;
+ case 22:rep(14,i=>box(40+i*25,16+i*18,880-i*57,510-i*34));break;
+ case 23:rep(9,i=>line([[0,97+i*43],[960,50+i*43]]));tri(648,112,151,202);break;
+ case 24:rep(6,i=>{box(i*185-50,62,161,420);rep(8,j=>box(i*185+j*20-45,70,9,12,true))});break;
+ case 25:rep(15,i=>box(0,38*i,960,14+5*Math.sin(t+i*.3),true));break;
+ case 26:rep(10,i=>line([[656,43+i*15],[922-i*20,458-i*9],[390+i*20,458-i*9],[656,43+i*15]]));break;
+ case 27:rep(27,i=>ellipse(i*163%975,i*111%565,10+i%7*10,10+i%7*10,0,i%3===0));break;
+ case 28:rep(6,i=>{c.save();c.translate(470,265);c.rotate(i*TAU/6+.08*Math.sin(t));line([[0,-100],[210,-217],[320,-51],[79,-57]],true);c.restore()});break;
+ case 29:rep(24,i=>box(7*i,0,2+i%5,540,true));rep(16,i=>box(960-7*i,0,3,540,true));break;
+ case 30:rep(12,i=>line([[72,50+i*42],[923,50+i*42]]));rep(6,i=>disc(45,68+i*81,8));break;
+ case 31:line([[485,0],[485,540]]);rep(3,i=>{ellipse(491,111+160*i,80,62,-.2);ellipse(491,111+160*i,72,54,-.2)});break;
+ case 32:rep(42,i=>box((i%7)*145-(Math.floor(i/7)%2)*45,Math.floor(i/7)*90,130-i%3*11,78));break;
+ case 33:rep(8,i=>{line([[975-i*26,40+i*12],[752-i*26,40+i*12],[975-i*26,263+i*12]],true)});break;
+ case 34:rep(11,i=>box(i*127%330,24+i*47,190+i*113%410,15,true));break;
+ case 35:rep(10,i=>{disc(67,i*63,7);disc(135,i*63+20,7);line([[67,i*63],[135,i*63+20],[67,i*63+63]])});break;
+ case 36:rep(18,i=>wave(337+12*i,38+i,.092,i*.14));break;
+ case 37:wave(316,44,.13);rep(7,i=>{let x=84+i*135,y=316+44*Math.sin(x/15*.13+t);disc(x,y,9);line([[x,y],[x,y-54]]);tri(x,y-54,22,17)});break;
+ case 38:for(const x of [0,960]){let s=x? -1:1;line([[x,70],[x+s*130,155],[x+s*94,217],[x+s*210,270],[x+s*189,318],[x+s*324,540],[x,540]],true)}break;
+ case 39:rep(48,i=>ray(452,508,-2.9+i*.053,18,310+80*Math.sin(i/48*Math.PI)));break;
+ case 40:line(Array.from({length:510},(_,i)=>[630+i*.63*Math.cos(i*.064+t*.09),265+i*.46*Math.sin(i*.064+t*.09)]));break;
+ case 41:rep(5,i=>line([[480+i*47,0],[505+i*47,0],[320+i*104,540],[230+i*104,540]],true));break;
+ case 42:[[110,79,128],[844,461,173]].forEach(([x,y,r])=>{ellipse(x,y,r,r);ellipse(x,y,r*.5,r*.5);rep(32,i=>ray(x,y,i*TAU/32+t*.15,r-5,r+15))});break;
+ case 43:line([[0,390],[960,148]]);line([[0,493],[960,251]]);rep(19,i=>ellipse(i*56,442-i*14,31,31));break;
+ case 44:rep(83,i=>{line([[i*12,78],[i*12,92+(i%5===0?32:5)]]);line([[i*12+5,425],[i*12+5,404-(i%4===0?25:2)]])});break;
+ case 45:ellipse(792,310,120,120);ellipse(792,310,50,50);box(-5,330,799,90);rep(42,i=>line([[19*i,330],[19*i,340+(i%5?5:25)]]));break;
+ case 46:line([[252,0],[252,365],[710,365],[710,0]]);box(204,369,555,28,true);break;
+ case 47:box(145,80,321,380);box(490,80,321,380);rep(5,i=>box(454,90+i*78,50,42,true));break;
+ case 48:line([[24,369],[660,369],[795,177],[945,177]]);rep(8,i=>ellipse(48+i*83,369,11,11));break;
+ case 49:rep(12,i=>{let w=365-i*24;c.beginPath();c.arc(500,321,w,Math.PI,TAU);c.stroke();line([[500-w,321],[500-w,540]]);line([[500+w,321],[500+w,540]])});break;
+ case 50:rep(130,i=>{if((i*37%13)>3)box(i%26*39,Math.floor(i/26)*81+(i%3)*17,22,44,true)});break;
+ case 51:rep(10,i=>line([[430+i*22,254],[443+i*22,254],[i*164-126,540],[i*164-205,540]],true));break;
+ case 52:rep(8,i=>line(Array.from({length:61},(_,j)=>[j*16,62+i*36+Math.sin(j/60*Math.PI)*(90+i*7)])));break;
+ case 53:rep(48,i=>ray(732,243,i*TAU/48,50,1140));ellipse(732,243,50,50);break;
+ case 54:line([[120,506],[780,12]]);rep(17,i=>{let x=152+i*34,y=482-i*25;line([[x-34,y-114],[x,y],[x+173,y-9]])});break;
+ case 55:rep(14,i=>{let a=i*TAU/14+t*.1;ellipse(660+105*Math.cos(a),260+105*Math.sin(a),96,30,a)});disc(660,260,44);break;
+ case 56:rep(2,i=>line(Array.from({length:90},(_,j)=>[176+83*Math.sin(j*.12+i*Math.PI+t*.2),j*7])));break;
+ case 57:rep(51,i=>{let a=-3.05+i*.056;ray(216,420,a,14,149+i%5*8);let x=216+(149+i%5*8)*Math.cos(a),y=420+(149+i%5*8)*Math.sin(a);ellipse(x,y,13,4,a+1.57)});break;
+ case 58:rep(7,i=>line([[i*160-30,536],[i*160-30,194],[i*160+51,58],[i*160+130,194],[i*160+130,536]]));line([[0,318],[960,318]]);break;
+ case 59:line([[0,430],[341,422],[429,455],[502,394],[573,430],[960,418]]);line([[502,396],[495,251]]);ellipse(452,243,51,20,.46,true);ellipse(531,218,53,22,-.62,true);break;
+ }
+}
+const families=['天体测绘','气象剧场','几何拼贴','声音装置','光学暗房','纸上档案','潮汐标本','机械排演','城市夜航','植物剧场'];
+const english=['ASTRAL ATLAS','WEATHER STUDY','CUT PAPER','SOUND OBJECTS','DARKROOM','PAPER ARCHIVE','TIDAL INDEX','MECHANICAL STUDY','NIGHT TRANSIT','BOTANICAL NOTES'];
+const inkCache=new Map();
+function texture(c){
+ if(!inkCache.has('paper')){
+  const tile=document.createElement('canvas');tile.width=tile.height=100;
+  const ctx=tile.getContext('2d');for(let i=0;i<1700;i++){ctx.fillStyle=i%2?'#ffffff48':'#24193234';ctx.fillRect((i*181%997)/10,(i*i*73%991)/10,1,1)}
+  inkCache.set('paper',tile);
+ }
+ c.save();c.globalAlpha*=.44;c.fillStyle=c.createPattern(inkCache.get('paper'),'repeat');c.fillRect(0,0,960,540);c.restore();
+}
+function ornament(c,type,x,y,r,t){
+ c.save();c.translate(x,y);c.beginPath();
+ if(type==='星芒'){for(let j=0;j<16;j++){let a=j*Math.PI/8,s=j%2?r*.13:j%4?r*.42:r;c.lineTo(s*Math.cos(a),s*Math.sin(a))}c.closePath();c.fill()}
+ else if(type==='涟漪'){c.ellipse(0,0,r,r*.26,0,0,TAU);c.stroke()}
+ else if(type==='卫星'||type==='微尘'||type==='定位点'){c.arc(0,0,r*(type==='微尘'?.22:.5),0,TAU);c.fill();if(type==='定位点'){c.beginPath();c.arc(0,0,r,0,TAU);c.stroke()}}
+ else if(type==='十字星'){c.moveTo(-r,0);c.lineTo(r,0);c.moveTo(0,-r);c.lineTo(0,r);c.stroke()}
+ else if(type==='切角'||type==='折线'){c.moveTo(-r,-r);c.lineTo(-r,r);c.lineTo(r,type==='切角'?r:0);c.stroke()}
+ else{c.rotate(type==='光针'?-.9:-.4);c.moveTo(-r*1.9,0);c.lineTo(r,0);c.lineTo(r*.4,3);c.fill()}
+ c.restore();
+}
+function drawScene(c,row,elapsed,beat=0,small=false){
+ const id=row.id,d=catalog[id],col=row.colors,caps=english[families.indexOf(d.group)];
+ c.save();c.scale(c.canvas.width/960,c.canvas.height/540);
+ c.fillStyle=col[0];c.fillRect(0,0,960,540);
+ c.strokeStyle=c.fillStyle=col[1];c.lineWidth=1.6;c.save();c.globalAlpha*=id===7?.99:.66;motif(c,id,elapsed*row.speed);c.restore();texture(c);
+ // Registration marks and marginal type are part of the print composition.
+ c.fillStyle=c.strokeStyle=col[2];c.lineWidth=1;
+ for(let x of [31,929])for(let y of [28,512]){c.beginPath();c.moveTo(x+(x===31?11:-11),y);c.lineTo(x,y);c.lineTo(x,y+(y===28?11:-11));c.stroke()}
+ c.font='13px monospace';c.textAlign='left';c.fillText(caps+'   /   '+String(id+1).padStart(2,'0'),50,54);c.fillText('TYPEFRAME   •   MOTION STUDY',50,495);
+ c.textAlign='right';c.fillText('16 : 9',910,54);c.fillText('TF — '+String(id+1).padStart(3,'0'),910,495);
+ const positions=[[480,274],[365,260],[595,273],[371,352],[588,199],[480,269]];
+ let [cx,cy]=positions[['居中横排','左侧版心','右侧版心','左下横排','右上横排','中心双行'].indexOf(d.layout)];
+ let chars=Array.from(row.text||' '),maxW=Math.min(834,2*Math.min(cx-45,915-cx)),per=Math.min(18,Math.max(d.layout==='中心双行'?2:6,Math.ceil(Math.sqrt(chars.length*3.1))));
+ const lines=Math.ceil(chars.length/per),size=Math.min(115,maxW/Math.min(per,chars.length),320/(lines*1.25));
+ let font=(row.font==='Local'?'Local':row.font==='sans-serif'?'sans-serif':'"Songti SC","Noto Serif CJK SC","SimSun",serif');
+ c.font='800 '+size+'px '+font;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+ chars.forEach((ch,i)=>{
+  let k=Math.floor(i/per),count=Math.min(per,chars.length-k*per),x=cx+(i%per-(count-1)/2)*size,y=cy+(k-(lines-1)/2)*size*1.25;
+  let order=d.motion==='逆序滑回'?chars.length-1-i:i;
+  let p=limit(elapsed*row.speed*1.9-order/Math.max(chars.length,1)*.55),rem=(1-p)**3;
+  c.save();c.translate(x,y);if(p===0){c.restore();return}
+  c.globalAlpha*=Math.min(1,p*5);
+  switch(d.motion){
+  case '弧线归位':c.translate(rem*60,-Math.sin(rem*Math.PI*.7)*75);c.rotate(rem*-.44);break;
+  case '圆窗显影':c.beginPath();c.arc(0,0,size*.94*p,0,TAU);c.clip();break;
+  case '斜向滑入':c.translate(-rem*115,rem*62);break;
+  case '逐字浮升':c.translate(0,rem*95);break;
+  case '纵深放大':c.scale(.15+.85*p,.15+.85*p);break;
+  case '钟摆回正':c.rotate(rem*1.4);c.translate(0,-18*rem);break;
+  case '雨滴落字':c.translate(0,-rem*(228+i%4*28));c.scale(1-.4*rem,1+rem*1.8);break;
+  case '方窗扩字':c.fillStyle=col[1];c.fillRect(-size*.52,-size*.56,size*1.04,size*1.12);c.beginPath();c.rect(-size*.52,-size*.56,size*1.04,size*1.12);c.clip();c.scale(.1+p*.9,.1+p*.9);break;
+  case '条带揭幕':c.beginPath();for(let j=0;j<5;j++)c.rect(-size*.63,-size*.62+j*size*.25,size*1.26,size*.26*p);c.clip();break;
+  case '折叠展开':c.transform(p,-rem*.6,0,1,0,0);break;
+  case '错版套印':c.fillStyle=col[4];c.fillText(ch,rem*48,-rem*17);c.translate(-rem*38,0);break;
+  case '阶梯跳入':c.translate(-Math.ceil(rem*4)*11,Math.ceil(rem*4)*16);break;
+  case '横向展宽':c.scale(p,1);break;
+  case '逆序滑回':c.translate(rem*110,0);break;
+  case '弹性落位':c.translate(0,Math.cos(p*11)*rem*-112);break;
+  }
+  c.lineWidth=size*(row.stroke??.018);c.strokeStyle=col[3];if(c.lineWidth>0&&row.stroke!==0)c.strokeText(ch,0,0);
+  c.fillStyle=col[2];c.fillText(ch,0,0);
+  if(row.split&&row.split!=='无'){c.save();c.beginPath();if(row.split==='下半字面')c.rect(-size,0,size*2,size);else c.rect(0,-size,size,size*2);c.clip();c.fillStyle=row.part;c.fillText(ch,0,0);c.restore()}
+  const cells=row.masks?.[ch];
+  if(Array.isArray(cells)&&cells.length){c.save();c.beginPath();const step=size*4/3/48;
+   for(const cell of cells)c.rect((cell%48-24)*step,(Math.floor(cell/48)-24)*step,step+.04,step+.04);
+   c.clip();c.fillStyle=row.part;c.fillText(ch,0,0);c.restore()}
+  c.restore();
+ });
+ c.fillStyle=c.strokeStyle=col[4];c.lineWidth=2;
+ for(let j=0;j<13;j++){let x=j===0?743:(id*43+j*149)%900+30,y=j===0?115:(id*97+j*173)%442+51;
+ if(j>0&&Math.abs(y-cy)<64&&Math.abs(x-cx)<maxW/2)continue;
+ ornament(c,d.fg,x+Math.sin(elapsed*.7+j)*3,y+Math.cos(elapsed*.6+j)*3,(j===0?30:4+j%5*2)*(1+beat*.45),elapsed)}
+ c.restore();
+}
+const $=s=>document.getElementById(s);
+const makeRow=(text,start,id)=>({text,start,id,speed:1,colors:[...palettes[id%8]],part:'#eef891',split:'无',font:'serif',cut:catalog[id].cut});
+const demo=[0,6,7,38,49,59];
+let rows=demo.map((id,i)=>makeRow(i?catalog[id].lyric:'月相来信',i*4,id));
+let selected=0,now=1.65,playing=false,anchor=0,media=null,ctxAudio=null,source=null,recordOut=null,peaks=[],tempo=0,audioVersion=0,rec=null,recLock=false,sessionFont='';
+const stage=$('stage'),ctx=stage.getContext('2d'),overlay=document.createElement('canvas');overlay.width=stage.width;overlay.height=stage.height;
+const layer=overlay.getContext('2d'),clock=v=>new Date(Math.max(0,v)*1000).toISOString().slice(14,22);
+const end=()=>Math.max(rows.at(-1).start+4,media&&Number.isFinite(media.duration)?media.duration:0);
+const note=msg=>$('status').textContent=msg;
+function upper(a,t,key){let l=0,h=a.length;while(l<h){let m=(l+h)>>>1;if(key(a[m])<=t)l=m+1;else h=m}return l-1}
+const active=()=>upper(rows,now,x=>x.start);
+function pulse(){let i=upper(peaks,now,x=>x);return i<0?0:Math.exp(-Math.max(0,now-peaks[i])*10)*Number($('strength').value)}
+function duration(i){return (rows[i+1]?.start??end())-rows[i].start}
+function scene(context,i,age,p){drawScene(context,rows[i],age*Math.max(1,1/Math.max(.01,duration(i))),p)}
+function render(){
+ const i=active(),age=i<0?0:now-rows[i].start,prev=rows[i-1],span=i>0?Math.min(.55,duration(i)*.3,duration(i-1)*.3):0;
+ if(i<0){ctx.fillStyle='#141517';ctx.fillRect(0,0,stage.width,stage.height)}
+ else if(prev&&age<span&&prev.cut!=='硬切'){
+  scene(ctx,i-1,duration(i-1)+age,0);scene(layer,i,age,pulse());let f=limit(age/span);
+  ctx.save();if(prev.cut==='叠化')ctx.globalAlpha=f;
+  if(prev.cut==='圆形擦除'){ctx.beginPath();ctx.arc(stage.width/2,stage.height/2,Math.hypot(stage.width,stage.height)*.5*f,0,TAU);ctx.clip()}
+  ctx.drawImage(overlay,prev.cut==='横推'?(1-f)*stage.width:0,0);ctx.restore();
+ }else scene(ctx,i,age,pulse());
+ $('clock').textContent=clock(now)+' / '+clock(end());$('seek').max=end();$('seek').value=now;
+}
+function stop(){
+ playing=false;if(media)media.pause();$('play').textContent='▶';$('play').ariaLabel='播放';
+ if(rec?.state==='recording')rec.stop();
+}
+function jump(t){now=limit(t,0,end());anchor=performance.now()/1000-now;if(media){media.currentTime=Math.min(now,media.duration||0);if(playing&&now<media.duration)media.play().catch(()=>stop())}render()}
+async function play(){
+ if(playing){stop();return}if(now>=end()-.015)jump(0);
+ try{if(media){await ctxAudio.resume();if(now<media.duration){media.currentTime=now;await media.play()}}}
+ catch{note('音频播放失败，请重新选择音频。');return}
+ playing=true;anchor=performance.now()/1000-now;$('play').textContent='Ⅱ';$('play').ariaLabel='暂停';requestAnimationFrame(tick)
+}
+function tick(){if(!playing)return;let i=active();if(media&&!media.ended&&!media.paused){now=media.currentTime;anchor=performance.now()/1000-now}else now=performance.now()/1000-anchor;
+ if(now>=end()){now=end();stop()}render();if(active()>=0&&active()!==i){selected=active();inspect();highlight()}if(playing)requestAnimationFrame(tick)}
+function focusRow(i){stop();selected=i;jump(rows[i].start+Math.min(1.5,duration(i)*.55));inspect();highlight()}
+function clips(){const el=$('clips');el.replaceChildren();rows.forEach((r,i)=>{let b=document.createElement('button');b.className='clip';b.style.setProperty('--accent',r.colors[0]);let time=document.createElement('small'),name=document.createElement('strong');time.textContent=clock(r.start);name.textContent=r.text;b.append(time,name);b.onclick=()=>focusRow(i);el.append(b)});$('linecount').textContent=rows.length+' 个片段';highlight()}
+function highlight(){[...$('clips').children].forEach((b,i)=>b.classList.toggle('active',i===selected));[...$('cards').children].forEach(b=>b.classList.toggle('active',+b.dataset.id===rows[selected].id))}
+function inspect(){
+ let r=rows[selected],d=catalog[r.id];$('selnum').textContent='CLIP '+String(selected+1).padStart(2,'0');$('lyric').value=r.text;$('start').value=r.start;$('cut').value=r.cut;$('speed').value=r.speed;$('ratio').textContent=r.speed.toFixed(2)+'×';$('presetName').textContent=d.name;$('desc').textContent=d.bg+'。'+d.layout+' · '+d.motion+' · '+d.fg;$('font').value=r.font;$('split').value=r.split;$('part').value=r.part;[...$('colors').querySelectorAll('input')].forEach((x,i)=>x.value=r.colors[i]);
+}
+for(const [i,n] of ['底色','后景','字面','描边','前景'].entries()){let label=document.createElement('label'),inp=document.createElement('input');label.textContent=n;inp.type='color';inp.oninput=()=>{rows[selected].colors[i]=inp.value;render();$('clips').children[selected].style.setProperty('--accent',rows[selected].colors[0])};label.prepend(inp);$('colors').append(label)}
+families.forEach(n=>$('group').add(new Option(n,n)));
+function gallery(){let q=$('search').value.trim(),group=$('group').value,g=$('cards');g.replaceChildren();let hits=0;
+ catalog.forEach((d,id)=>{if((group!=='全部类别'&&group!==d.group)||!Object.values(d).join(' ').includes(q))return;hits++;
+ let b=document.createElement('button'),cv=document.createElement('canvas'),l=document.createElement('div'),n=document.createElement('b'),num=document.createElement('small');b.className='card';b.dataset.id=id;b.title=d.bg+' · '+d.motion;cv.width=320;cv.height=180;drawScene(cv.getContext('2d'),makeRow(d.name,0,id),1.7,0,true);l.className='cardlabel';n.textContent=d.name;num.textContent=String(id+1).padStart(2,'0');l.append(n,num);b.append(cv,l);b.onclick=()=>{let r=rows[selected];r.id=id;r.colors=[...palettes[id%8]];r.cut=d.cut;focusRow(selected);clips();note('已将「'+d.name+'」应用到第 '+(selected+1)+' 句。')};g.append(b)});
+ $('total').textContent=hits+' / 60 套分镜';if(!hits)g.textContent='没有匹配的分镜。';highlight()}
+$('group').onchange=gallery;$('search').oninput=gallery;
+$('lyric').oninput=e=>{rows[selected].text=e.target.value;clips();render()};
+$('start').onchange=e=>{const v=e.target.valueAsNumber;if(!Number.isFinite(v)||v<0||(selected&&v<=rows[selected-1].start)||(rows[selected+1]&&v>=rows[selected+1].start)){inspect();note('时间需在前后两句之间，并且大于等于零。');return}rows[selected].start=v;focusRow(selected);clips()};
+for(const id of ['font','split','part','cut','speed'])$(id).oninput=e=>{let v=e.target.value;rows[selected][id]=id==='speed'?+v:v;if(id==='speed')$('ratio').textContent=(+v).toFixed(2)+'×';render()};
+$('play').onclick=play;$('seek').oninput=e=>{jump(+e.target.value);let i=active();if(i>=0){selected=i;inspect();highlight()}};
+$('strength').oninput=render;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{note('当前浏览器未提供全屏预览。')}};
+function parseLRC(body){
+ const offset=Number(body.match(/\[offset:\s*([+-]?\d+)\s*\]/i)?.[1]||0)/1000,lines=[];
+ for(const src of body.replace(/^\uFEFF/,'').split(/\r?\n/)){let tags=[...src.matchAll(/\[(\d{1,4}):([0-5]\d)(?:[.:](\d{1,3}))?\]/g)];if(!tags.length)continue;
+ let txt=src.slice(tags.at(-1).index+tags.at(-1)[0].length).trim();for(let m of tags)lines.push({t:Math.max(0,+m[1]*60+Number(m[2])+Number('0.'+(m[3]||0))-offset),txt})}
+ lines.sort((a,b)=>a.t-b.t);let out=[];for(let item of lines){let last=out.at(-1);if(last&&last.start===item.t){if(item.txt)last.text=[last.text,item.txt].filter(Boolean).join(' / ')}else out.push(makeRow(item.txt,item.t,0))}return out;
+}
+function install(next){stop();rows=next;selected=0;jump(0);inspect();clips()}
+$('lrcFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let a=parseLRC(await f.text());if(!a.some(r=>r.text))throw Error();install(a);note('已导入 '+a.length+' 个时间点。')}catch{note('未找到有效歌词，请使用含 [00:01.50] 时间戳的 UTF-8 LRC 文件。')}e.target.value=''};
+$('fontFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let face=await new FontFace('Local',await f.arrayBuffer()).load();if(sessionFont)document.fonts.delete(sessionFont);sessionFont=face;document.fonts.add(face);$('font').options[2].disabled=false;$('font').options[2].textContent=f.name;rows[selected].font='Local';inspect();render();note('已应用本机字体。')}catch{note('字体读取失败，请选择 TTF、OTF 或 WOFF 文件。')}e.target.value=''};
+function detect(buffer){
+ const data=buffer.getChannelData(0),rate=buffer.sampleRate,hop=Math.max(1,Math.round(rate*.012)),flux=[];let prev=0;
+ for(let i=0;i<data.length;i+=hop){let energy=0;for(let j=i;j<Math.min(i+hop,data.length);j+=4)energy+=data[j]*data[j];let v=Math.log1p(energy);flux.push(Math.max(0,v-prev));prev=v}
+ let events=[],floor=.01,last=-1;for(let i=2;i<flux.length-2;i++){let f=flux[i],t=i*hop/rate;floor=.96*floor+.04*f;if(f>Math.max(.035,floor*2.4)&&f>=flux[i-1]&&f>=flux[i+1]&&t-last>.17){events.push(t);last=t}}
+ let bins=new Map();for(let i=1;i<events.length;i++){let dt=events[i]-events[i-1],b=Math.round(60/dt);if(b<25||b>360)continue;while(b>175)b=Math.round(b/2);while(b<70)b*=2;bins.set(b,(bins.get(b)||0)+1)}
+ return {events,bpm:events.length<4?0:([...bins].sort((a,b)=>b[1]-a[1])[0]?.[0]||0)}
+}
+$('audioFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;let version=++audioVersion;e.target.value='';stop();note('正在读取音频并分析重音…');let url='';
+ try{ctxAudio??=new AudioContext();const decoded=await ctxAudio.decodeAudioData(await f.arrayBuffer());if(version!==audioVersion)return;const {events,bpm}=detect(decoded);url=URL.createObjectURL(f);let next=new Audio();next.preload='auto';await new Promise((ok,fail)=>{next.onloadedmetadata=ok;next.onerror=fail;next.src=url});if(version!==audioVersion){URL.revokeObjectURL(url);return}
+ let newSource=ctxAudio.createMediaElementSource(next);newSource.connect(ctxAudio.destination);recordOut??=ctxAudio.createMediaStreamDestination();newSource.connect(recordOut);if(media){media.pause();URL.revokeObjectURL(media.src);source.disconnect()}media=next;source=newSource;peaks=events;tempo=bpm;jump(now);$('beatsInfo').textContent=f.name+' · '+events.length+' 个重音'+(bpm?' · 约 '+bpm+' BPM':'');note('音频已就绪。重音只驱动前景装饰。')}
+ catch{if(url)URL.revokeObjectURL(url);if(version===audioVersion)note('音频解码失败，请改用可播放的 MP3 或 WAV。')}};
+function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+$('projectBtn').onclick=()=>$('project').showModal();$('closeDialog').onclick=()=>$('project').close();
+$('save').onclick=()=>download(new Blob([JSON.stringify({format:'typeframe-1',rows,strength:+$('strength').value},null,2)],{type:'application/json'}),'字映-手书工程.json');
+$('loadProject').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let doc=JSON.parse(await f.text()),a=doc.rows;if(doc.format!=='typeframe-1'||!Array.isArray(a)||!a.length||a.some((r,i)=>!r||typeof r.text!=='string'||!Number.isFinite(r.start)||r.start<0||(i&&r.start<=a[i-1].start)||!Number.isInteger(r.id)||!catalog[r.id]||!Number.isFinite(r.speed)||r.speed<.25||r.speed>3||!Array.isArray(r.colors)||r.colors.length!==5||[...r.colors,r.part].some(c=>!/^#[a-f\d]{6}$/i.test(c))||!['无','下半字面','右半字面'].includes(r.split)||!['serif','sans-serif','Local'].includes(r.font)||!['硬切','叠化','横推','圆形擦除'].includes(r.cut)))throw Error();
+ install(a);$('strength').value=Number.isFinite(doc.strength)?limit(doc.strength):.7;$('project').close();note('已打开工程。可重新导入该工程使用的音频和字体。')}catch{note('工程格式无效。');$('project').close()}e.target.value=''};
+$('videoBtn').onclick=async()=>{if(recLock||rec?.state==='inactive')return;if(rec?.state==='recording'){stop();return}
+ if(!stage.captureStream||typeof MediaRecorder==='undefined'){note('当前浏览器不支持画布录制，请使用桌面版 Chrome 或 Edge。');return}
+ recLock=true;let stream;try{stop();jump(0);stream=stage.captureStream(30);if(media&&recordOut)stream.addTrack(recordOut.stream.getAudioTracks()[0].clone());let type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(s=>MediaRecorder.isTypeSupported(s));
+ rec=new MediaRecorder(stream,type?{mimeType:type}:undefined);let parts=[];rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};rec.onstop=()=>{let mime=rec.mimeType;download(new Blob(parts,{type:mime}),'手书放映.'+(mime.includes('mp4')?'mp4':'webm'));stream.getTracks().forEach(t=>t.stop());rec=null;$('videoBtn').textContent='录制视频';note('已导出本次录制。')};
+ rec.start();$('videoBtn').textContent='结束并导出';await play();if(!playing)stop();else note('正在实时录制，请保持页面在前台。')}
+ catch{stream?.getTracks().forEach(t=>t.stop());stop();note('录制未能启动。')}finally{recLock=false}};
+const brush=$('brushCanvas'),brushCtx=brush.getContext('2d');
+let brushGlyph='',brushCells=new Set(),brushDown=false;
+function showBrush(){
+ const row=rows[selected];brushGlyph=$('glyphSelect').value;brushCells=new Set(row.masks?.[brushGlyph]||[]);
+ brushCtx.fillStyle=row.colors[0];brushCtx.fillRect(0,0,256,256);
+ brushCtx.font='800 192px '+(row.font==='Local'?'Local':row.font==='sans-serif'?'sans-serif':'"Songti SC","Noto Serif CJK SC","SimSun",serif');brushCtx.textAlign='center';brushCtx.textBaseline='middle';
+ brushCtx.fillStyle=row.colors[2];brushCtx.fillText(brushGlyph,128,128);brushCtx.save();
+ brushCtx.beginPath();for(let cell of brushCells)brushCtx.rect((cell%48)*256/48,Math.floor(cell/48)*256/48,256/48+.1,256/48+.1);
+ brushCtx.clip();brushCtx.fillStyle=row.part;brushCtx.fillText(brushGlyph,128,128);brushCtx.restore();
+}
+$('maskBtn').onclick=()=>{stop();let chars=[...new Set(Array.from(rows[selected].text.trim()))].filter(x=>x.trim());if(!chars.length){note('请先输入需要着色的歌词。');return}
+ $('glyphSelect').replaceChildren(...chars.map(ch=>new Option(ch,ch)));$('maskDialog').showModal();showBrush()};
+$('glyphSelect').onchange=showBrush;
+function paint(e){
+ if(!brushDown)return;let bounds=brush.getBoundingClientRect(),x=Math.floor((e.clientX-bounds.left)*48/bounds.width),y=Math.floor((e.clientY-bounds.top)*48/bounds.height),r=+$('brushSize').value;
+ for(let yy=Math.max(0,y-r);yy<=Math.min(47,y+r);yy++)for(let xx=Math.max(0,x-r);xx<=Math.min(47,x+r);xx++)if((xx-x)**2+(yy-y)**2<=r*r){let v=yy*48+xx;if($('erase').checked)brushCells.delete(v);else brushCells.add(v)}
+ let row=rows[selected];row.masks??={};row.masks[brushGlyph]=[...brushCells];showBrush();render();
+}
+brush.onpointerdown=e=>{brushDown=true;brush.setPointerCapture(e.pointerId);paint(e)};brush.onpointermove=paint;brush.onlostpointercapture=()=>brushDown=false;
+$('clearMask').onclick=()=>{let r=rows[selected];if(r.masks)delete r.masks[brushGlyph];showBrush();render()};
+$('maskDone').onclick=()=>$('maskDialog').close();
+
+inspect();clips();gallery();render();
+</script></html>
