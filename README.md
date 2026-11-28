@@ -12,6 +12,7 @@ Windows 桌面排单与参考图工作台。用业务模板接单，把参考图
 
 | 工具 | 用途 | 入口 |
 | --- | --- | --- |
+| 群鸟实验室 · Flock Atlas | 将歌词字符或透明 PNG 变成鸟群，调整群体行为、地图区域、背景和配色。 | [打开工具文件](tools/flock-atlas/index.html) |
 | 时序手记 | 本地记事，识别时间码、日期与纪年，保留原句或单列时间，自定义线型、节点符号、字号与颜色，生成白底 PNG 长图。 | [打开工具文件](tools/timeline-notebook/index.html) |
 | 画师委托台历 | 横竖双页月历与参考图板，支持截稿倒计时、订单、便签、自定义图钉和月历贴纸。 | [下载 Windows x64 桌面版](tools/commission-calendar/desktop/CommissionCalendar-Windows-x64.exe?raw=true) · [使用说明](tools/commission-calendar/desktop/README.md) |
 
