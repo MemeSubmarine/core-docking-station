@@ -11,7 +11,7 @@
 6. 保存 JSON 工程；音频与自定义字体文件不会嵌入，打开后需重新导入（字体重新导入后需要在相应歌词中重新选择）。
 
 ## 预设
-六大类，每类十套；图册内可搜索及悬停播放。所有预设由原生 Canvas 绘制，无外部素材或网络调用。
+七大类，每类十套；图册内可搜索及悬停或键盘聚焦播放。所有预设由原生 Canvas 绘制，无外部素材或网络调用。
 
 - 01–10：几何构成与网格
 - 11–20：自然现象与粒子
@@ -19,8 +19,9 @@
 - 31–40：实验字体与程序化设计
 - 41–50：副歌与大场面
 - 51–60：印刷、数字界面与装饰艺术
+- 61–70：React Bits 灵感，独立 Canvas 重写（无 React 依赖）；[组件参考](https://reactbits.dev/get-started/index)。渐变、粒子、彗星刻度等随时间线运行。
 
 ## 已知限制
-节拍检测是瞬态峰值估计，并非专业节拍跟踪或逐字歌词对齐。竖排和超长歌词的排版仍需人工检查。此版本不是 AE 工程，也不提供任意图层关键帧编辑。实际手机、Safari 和剪辑软件兼容性尚未验证。独立本地版本，未合并、部署或修改远端仓库。
+节拍检测是瞬态峰值估计，并非专业节拍跟踪或逐字歌词对齐。竖排和超长歌词的排版仍需人工检查。此版本不是 AE 工程，也不提供任意图层关键帧编辑。实际手机、Safari 和剪辑软件兼容性尚未验证。独立本地版本，开发分支待审核，未合并或部署。
 
 参考：[Creative Bloq 动态字体案例](https://www.creativebloq.com/typography/examples-kinetic-typography-11121304)、[Kinetic Typography Experiments](https://www.behance.net/gallery/72905057/Kinetic-Typography-Experiments?locale=en_US)、[MDN Canvas captureStream](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream)、[MDN MediaRecorder](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder)。
